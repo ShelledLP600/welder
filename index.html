@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeldShip — Weld Whatever You Need | Custom Welding, Shipped to Your Door</title>
+<meta name="description" content="Ship us your part, we weld it, we ship it back. MIG, TIG, stick & aluminum welding plus cracked-frame and structural repair. Free quote, prepaid label, fast turnaround. Made in the USA.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://weldship.app/">
+<meta property="og:title" content="WeldShip — Weld Whatever You Need">
+<meta property="og:description" content="Describe it. Ship it. We weld it. It comes back stronger than new. Mail-in custom welding & frame repair.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./assets/weld-frame-repair-1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --steel-900:#15171a; --steel-800:#1d2025; --steel-700:#272b31;
+    --steel-600:#3a3f47; --steel-300:#9aa1ab; --steel-100:#e7e9ec;
+    --arc:#ff6a1a; --arc-bright:#ff8c42; --arc-glow:rgba(255,106,26,.35);
+    --weld-blue:#3bb0ff; --paper:#f6f7f8; --white:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--steel-100);background:var(--steel-900);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.display{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.5px;line-height:1.05}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:1.02rem;padding:15px 30px;border-radius:7px;border:0;cursor:pointer;transition:.2s}
+  .btn-arc{background:linear-gradient(180deg,var(--arc-bright),var(--arc));color:#1a0e05;box-shadow:0 6px 22px var(--arc-glow)}
+  .btn-arc:hover{transform:translateY(-2px);box-shadow:0 10px 30px var(--arc-glow)}
+  .btn-ghost{background:transparent;color:var(--white);border:2px solid var(--steel-600)}
+  .btn-ghost:hover{border-color:var(--arc);color:var(--arc-bright)}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(21,23,26,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--steel-700)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-family:'Oswald';font-weight:700;font-size:1.5rem;letter-spacing:1px;color:#fff;display:flex;align-items:center;gap:9px}
+  .logo .spark{width:13px;height:13px;border-radius:50%;background:var(--arc);box-shadow:0 0 14px 3px var(--arc-glow)}
+  .logo b{color:var(--arc-bright)}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{color:var(--steel-300);font-size:.93rem;font-weight:500}
+  .nav-links a:hover{color:#fff}
+  .nav-links .btn{padding:10px 20px;font-size:.9rem}
+  .menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+  @media(max-width:820px){.nav-links a:not(.btn){display:none}}
+
+  /* HERO */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:url('./assets/weld-frame-repair-1.png') center/cover}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(21,23,26,.96) 28%,rgba(21,23,26,.72) 62%,rgba(21,23,26,.45))}
+  .hero-in{position:relative;z-index:2;padding:60px 0}
+  .eyebrow{display:inline-block;font-family:'Oswald';font-weight:600;letter-spacing:3px;font-size:.82rem;color:var(--arc-bright);border:1px solid var(--steel-600);padding:6px 14px;border-radius:30px;margin-bottom:22px}
+  .hero h1{font-size:clamp(2.7rem,6.5vw,5rem);font-weight:700;color:#fff;max-width:14ch}
+  .hero h1 em{font-style:normal;color:var(--arc-bright);position:relative}
+  .hero p.sub{font-size:clamp(1.05rem,2vw,1.32rem);color:var(--steel-100);max-width:46ch;margin:22px 0 32px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:34px;margin-top:42px;flex-wrap:wrap}
+  .hero-stats .s b{font-family:'Oswald';font-size:1.9rem;color:#fff;display:block}
+  .hero-stats .s span{color:var(--steel-300);font-size:.85rem;text-transform:uppercase;letter-spacing:1px}
+
+  section{padding:84px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 54px}
+  .sec-head .kick{color:var(--arc-bright);font-family:'Oswald';letter-spacing:3px;font-size:.85rem;font-weight:600}
+  .sec-head h2{font-size:clamp(1.9rem,4vw,2.9rem);color:#fff;margin:10px 0 14px}
+  .sec-head p{color:var(--steel-300);font-size:1.07rem}
+
+  /* HOW IT WORKS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .step{background:var(--steel-800);border:1px solid var(--steel-700);border-radius:14px;padding:30px 24px;position:relative;transition:.2s}
+  .step:hover{border-color:var(--arc);transform:translateY(-4px)}
+  .step .num{font-family:'Oswald';font-size:3rem;font-weight:700;color:var(--steel-700);line-height:1}
+  .step:hover .num{color:var(--arc)}
+  .step h3{color:#fff;font-size:1.22rem;margin:12px 0 8px}
+  .step p{color:var(--steel-300);font-size:.96rem}
+  @media(max-width:820px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+  /* SERVICES */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc{background:linear-gradient(180deg,var(--steel-800),var(--steel-900));border:1px solid var(--steel-700);border-radius:14px;padding:30px 26px}
+  .svc .ic{width:48px;height:48px;border-radius:10px;background:var(--arc-glow);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:16px}
+  .svc h3{color:#fff;font-size:1.25rem;margin-bottom:8px}
+  .svc p{color:var(--steel-300);font-size:.97rem}
+  @media(max-width:820px){.svc-grid{grid-template-columns:1fr}}
+
+  /* SPLIT band */
+  .band{background:var(--steel-800);border-top:1px solid var(--steel-700);border-bottom:1px solid var(--steel-700)}
+  .split{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+  .split img{width:100%;border-radius:14px;border:1px solid var(--steel-700);aspect-ratio:4/3;object-fit:cover}
+  .split h2{color:#fff;font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:16px}
+  .split p{color:var(--steel-300);margin-bottom:14px}
+  .checklist{list-style:none;margin:18px 0 26px}
+  .checklist li{padding:8px 0 8px 32px;position:relative;color:var(--steel-100)}
+  .checklist li::before{content:"";position:absolute;left:0;top:12px;width:16px;height:9px;border-left:3px solid var(--arc);border-bottom:3px solid var(--arc);transform:rotate(-45deg)}
+  @media(max-width:820px){.split{grid-template-columns:1fr;gap:28px}}
+
+  /* GALLERY */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+  .gallery figure{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--steel-700)}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:.4s}
+  .gallery figure:hover img{transform:scale(1.07)}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);font-family:'Oswald';text-transform:uppercase;letter-spacing:1px;font-size:.85rem;color:#fff}
+  .gallery .tall{grid-row:span 2}
+  .gallery .wide{grid-column:span 2}
+  @media(max-width:820px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}.gallery .wide{grid-column:span 2}}
+
+  /* MATERIALS chips */
+  .chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:760px;margin:0 auto}
+  .chip{background:var(--steel-800);border:1px solid var(--steel-700);border-radius:30px;padding:11px 22px;font-family:'Oswald';letter-spacing:1px;font-size:.95rem;color:var(--steel-100)}
+  .chip:hover{border-color:var(--arc);color:var(--arc-bright)}
+
+  /* TRUST */
+  .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  .trust .t .ic{font-size:1.9rem;margin-bottom:8px}
+  .trust .t h4{font-family:'Oswald';color:#fff;font-size:1.08rem;margin-bottom:5px;text-transform:uppercase}
+  .trust .t p{color:var(--steel-300);font-size:.9rem}
+  @media(max-width:820px){.trust{grid-template-columns:repeat(2,1fr)}}
+
+  /* FAQ */
+  .faq{max-width:780px;margin:0 auto}
+  details{background:var(--steel-800);border:1px solid var(--steel-700);border-radius:10px;margin-bottom:12px;overflow:hidden}
+  summary{padding:20px 24px;font-family:'Oswald';font-size:1.1rem;color:#fff;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--arc-bright);font-size:1.5rem}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 24px 22px;color:var(--steel-300)}
+
+  /* CTA strip */
+  .cta-strip{background:linear-gradient(110deg,var(--arc),var(--arc-bright));text-align:center}
+  .cta-strip h2{color:#1a0e05;font-size:clamp(2rem,4.5vw,3.1rem)}
+  .cta-strip p{color:#3a1c08;font-size:1.15rem;margin:14px 0 28px;font-weight:500}
+  .cta-strip .btn{background:#15171a;color:#fff}
+  .cta-strip .btn:hover{background:#000;transform:translateY(-2px)}
+
+  footer{background:var(--steel-900);border-top:1px solid var(--steel-700);padding:48px 0 30px}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--steel-300);font-size:.9rem}
+  .foot a:hover{color:var(--arc-bright)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><span class="spark"></span>WELD<b>SHIP</b></a>
+    <nav class="nav-links">
+      <a href="#how">How It Works</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Our Work</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-arc" href="./quote.html">Get a Free Quote</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero" style="padding:0">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-in">
+    <span class="eyebrow">⚡ Mail-in custom welding &amp; frame repair</span>
+    <h1>Weld <em>whatever</em> you need.</h1>
+    <p class="sub">Describe your job, ship us the part with a prepaid label, and we weld it and send it back stronger than new. MIG, TIG, stick &amp; aluminum — for builders, racers, fabricators and fleets.</p>
+    <div class="hero-cta">
+      <a class="btn btn-arc" href="./quote.html">Start My Weld Job →</a>
+      <a class="btn btn-ghost" href="#how">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="s"><b>24–72 hr</b><span>Typical turnaround</span></div>
+      <div class="s"><b>All metals</b><span>Steel · Stainless · Aluminum</span></div>
+      <div class="s"><b>Prepaid</b><span>Shipping label both ways</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">DEAD SIMPLE</span>
+      <h2>From broken to bulletproof in 4 steps</h2>
+      <p>No CAD files, no shop visit, no minimum order. If it's metal and it needs a bead, we've got you.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Describe it</h3><p>Fill out the quote form — metal type, what's broken or what you want built, and a couple photos from your phone.</p></div>
+      <div class="step"><div class="num">2</div><h3>Ship it</h3><p>We email you a prepaid shipping label and a flat quote. Box your part, slap on the label, drop it off.</p></div>
+      <div class="step"><div class="num">3</div><h3>We weld it</h3><p>A certified welder lays down clean, structural beads — repair, reinforce, or fabricate from scratch.</p></div>
+      <div class="step"><div class="num">4</div><h3>It ships back</h3><p>Your part comes home ground, cleaned, and ready to bolt in. Most jobs back on a truck within 72 hours.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:42px"><a class="btn btn-arc" href="./quote.html">Get My Free Quote →</a></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">WHAT WE WELD</span>
+      <h2>If it's metal, we'll fuse it</h2>
+      <p>From a cracked trailer hitch to a full race-car bracket, send it in. Common jobs below — but "whatever you need" means whatever you need.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc"><div class="ic">🔧</div><h3>Frame &amp; Structural Repair</h3><p>Cracked truck frames, snapped crossmembers, rusted-through rails, equipment frames. Reinforced and back on the road.</p></div>
+      <div class="svc"><div class="ic">🏁</div><h3>Race &amp; Performance</h3><p>Roll-cage tabs, suspension brackets, chromoly fab, exhaust, mounts. Track-ready welds that pass tech.</p></div>
+      <div class="svc"><div class="ic">🚚</div><h3>Trailer &amp; Truck</h3><p>Hitches, gussets, ramps, decking, tongue repair, gooseneck reinforcement. Hauling jobs done right.</p></div>
+      <div class="svc"><div class="ic">⚙️</div><h3>Custom Fabrication</h3><p>Brackets, mounts, frames, gates, railings, stands — bring a sketch or an idea, we build it from raw stock.</p></div>
+      <div class="svc"><div class="ic">🛠️</div><h3>Aluminum &amp; Stainless TIG</h3><p>Tanks, intakes, marine parts, food-grade stainless. Precision TIG where it has to look as good as it holds.</p></div>
+      <div class="svc"><div class="ic">🏗️</div><h3>Heavy Equipment</h3><p>Buckets, attachments, ag implements, plow frames, skid-steer mounts. Hardfacing and crack repair on wear parts.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPLIT: frame repair proof -->
+<section>
+  <div class="wrap split">
+    <img src="./assets/weld-frame-repair-2.jpeg" alt="Welded reinforcement plate on a heavy truck frame rail">
+    <div>
+      <span class="kick" style="color:var(--arc-bright);font-family:'Oswald';letter-spacing:3px;font-size:.85rem">REAL REPAIRS, REAL STEEL</span>
+      <h2>The cracked-frame fix that saves the rig</h2>
+      <p>A failing frame doesn't mean a new truck. We plate, reinforce and re-weld rusted and cracked rails so the load path is stronger than the day it left the factory.</p>
+      <ul class="checklist">
+        <li>Full-penetration structural welds, not surface tacks</li>
+        <li>Reinforcement plating on high-stress joints</li>
+        <li>Ground, cleaned, and ready for paint or undercoat</li>
+        <li>Photos of the finished weld sent before it ships</li>
+      </ul>
+      <a class="btn btn-arc" href="./quote.html">Quote My Frame Repair →</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">OUR WORK</span>
+      <h2>Beads we're proud of</h2>
+      <p>Every photo is a real job off our bench — frame repair, fresh fabrication, and finished pieces.</p>
+    </div>
+    <div class="gallery">
+      <figure class="tall"><img src="./assets/weld-tube-joint.png" alt="Welded square-tube joint fabrication"><figcaption>Square-tube fabrication</figcaption></figure>
+      <figure class="wide"><img src="./assets/weld-frame-repair-1.png" alt="Heavy truck frame weld repair"><figcaption>Truck frame reinforcement</figcaption></figure>
+      <figure><img src="./assets/weld-fabrication-fresh.png" alt="Fresh weld on fabricated steel stand"><figcaption>Fresh fab welds</figcaption></figure>
+      <figure><img src="./assets/weld-frame-repair-2.jpeg" alt="Reinforcement plate welded to frame rail"><figcaption>Plated frame rail</figcaption></figure>
+      <figure class="wide"><img src="./assets/weld-gate-finished.png" alt="Finished welded steel gate"><figcaption>Finished gate &amp; railing build</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">METALS WE RUN</span>
+      <h2>Send us the material — we've got the process</h2>
+      <p>Not sure what your part is made of? Just tell us what it does. We'll figure out the metal and the right weld.</p>
+    </div>
+    <div class="chips">
+      <span class="chip">Mild Steel</span><span class="chip">Stainless 304/316</span><span class="chip">Aluminum 5052/6061</span>
+      <span class="chip">Cast Iron</span><span class="chip">4130 Chromoly</span><span class="chip">Sheet Metal</span>
+      <span class="chip">Tube &amp; Pipe</span><span class="chip">Cast &amp; Forged</span><span class="chip">Not Sure? We'll ID it</span>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <span class="chip" style="border-color:var(--arc);color:var(--arc-bright)">MIG</span>
+      <span class="chip" style="border-color:var(--arc);color:var(--arc-bright)">TIG</span>
+      <span class="chip" style="border-color:var(--arc);color:var(--arc-bright)">Stick</span>
+      <span class="chip" style="border-color:var(--arc);color:var(--arc-bright)">Flux-Core</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="band">
+  <div class="wrap">
+    <div class="trust">
+      <div class="t"><div class="ic">🇺🇸</div><h4>Made in the USA</h4><p>Every weld run by a hands-on shop, not a faceless factory.</p></div>
+      <div class="t"><div class="ic">✅</div><h4>Satisfaction Guarantee</h4><p>If the weld isn't right, we re-do it or refund it. Period.</p></div>
+      <div class="t"><div class="ic">⚡</div><h4>Fast Turnaround</h4><p>Most jobs welded and back on a truck within 72 hours.</p></div>
+      <div class="t"><div class="ic">📦</div><h4>Prepaid Both Ways</h4><p>We cover the label to us and back. No shipping math.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="kick">QUESTIONS</span><h2>Good to know</h2></div>
+    <div class="faq">
+      <details open><summary>What if I don't know what my part is made of?</summary><p>No problem. Describe what the part does and add a photo — our team identifies the metal and picks the correct welding process for you. That's literally our job.</p></details>
+      <details><summary>How does shipping work?</summary><p>Once you accept your quote, we email a prepaid shipping label. Box your item, attach the label, and drop it at any carrier location. When the weld is done we ship it back to you on our dime.</p></details>
+      <details><summary>What does it cost?</summary><p>Every job is quoted individually based on the metal, the size, and the work involved. Submit the form for a free flat quote before you ship anything — no surprises.</p></details>
+      <details><summary>Can you fabricate something from scratch?</summary><p>Yes. Send a sketch, a reference photo, or even just dimensions and a description. We build brackets, frames, gates, mounts, and custom assemblies from raw stock.</p></details>
+      <details><summary>Is the weld strong enough to be safe?</summary><p>We lay full-penetration structural welds for load-bearing repairs and send you photos of the finished work before it ships. If it carries weight, we treat it like it carries lives.</p></details>
+      <details><summary>What about really big items I can't ship?</summary><p>Tell us the size and weight in the form. For oversized items we'll arrange freight or point you to a mobile option in your area.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+  <div class="wrap">
+    <h2>Got something that needs a weld?</h2>
+    <p>Free quote in 24 hours. Prepaid label. Welded and back before the weekend.</p>
+    <a class="btn" href="./quote.html">Start My Weld Job →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><a href="#top" class="logo" style="font-size:1.2rem"><span class="spark"></span>WELD<b style="color:var(--arc-bright)">SHIP</b></a><p style="margin-top:10px;max-width:30ch">Weld whatever you need. Mail-in custom welding &amp; frame repair, shipped to your door.</p></div>
+    <div><strong style="color:#fff;font-family:Oswald;text-transform:uppercase">Quick links</strong><p style="margin-top:8px"><a href="#how">How it works</a> · <a href="#services">Services</a> · <a href="#gallery">Our work</a> · <a href="./quote.html">Get a quote</a></p></div>
+    <div><strong style="color:#fff;font-family:Oswald;text-transform:uppercase">Get started</strong><p style="margin-top:8px"><a class="btn btn-arc" style="padding:10px 20px;font-size:.85rem" href="./quote.html">Free Quote →</a></p></div>
+  </div>
+  <div class="wrap" style="margin-top:30px;color:var(--steel-600);font-size:.8rem">© 2026 WeldShip. All rights reserved. · Built for builders.</div>
+</footer>
+
+</body>
+</html>

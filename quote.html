@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get a Free Weld Quote — WeldShip</title>
+<meta name="description" content="Tell us about your weld job. Free flat quote in 24 hours, prepaid shipping label, fast turnaround on steel, stainless and aluminum.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://weldship.app/quote.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --steel-900:#15171a; --steel-800:#1d2025; --steel-700:#272b31; --steel-600:#3a3f47;
+    --steel-300:#9aa1ab; --steel-100:#e7e9ec; --arc:#ff6a1a; --arc-bright:#ff8c42;
+    --arc-glow:rgba(255,106,26,.35); --white:#fff; --err:#ff5e5e; --ok:#46d27e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--steel-100);background:var(--steel-900);line-height:1.55}
+  h1,h2,h3,.display{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.5px;line-height:1.05}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'Oswald';font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:1.02rem;padding:15px 30px;border-radius:7px;border:0;cursor:pointer;transition:.2s}
+  .btn-arc{background:linear-gradient(180deg,var(--arc-bright),var(--arc));color:#1a0e05;box-shadow:0 6px 22px var(--arc-glow)}
+  .btn-arc:hover{transform:translateY(-2px);box-shadow:0 10px 30px var(--arc-glow)}
+  .btn-arc:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(21,23,26,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--steel-700)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:66px;max-width:880px;margin:0 auto;padding:0 22px}
+  .logo{font-family:'Oswald';font-weight:700;font-size:1.5rem;letter-spacing:1px;color:#fff;display:flex;align-items:center;gap:9px}
+  .logo .spark{width:13px;height:13px;border-radius:50%;background:var(--arc);box-shadow:0 0 14px 3px var(--arc-glow)}
+  .logo b{color:var(--arc-bright)}
+  .back{color:var(--steel-300);font-size:.9rem}.back:hover{color:#fff}
+
+  .head{text-align:center;padding:50px 0 10px}
+  .head .kick{color:var(--arc-bright);font-family:'Oswald';letter-spacing:3px;font-size:.85rem;font-weight:600}
+  .head h1{font-size:clamp(2rem,5vw,3.1rem);color:#fff;margin:10px 0}
+  .head p{color:var(--steel-300);max-width:52ch;margin:0 auto}
+  .stepline{display:flex;gap:8px;justify-content:center;margin:22px 0 0;flex-wrap:wrap;color:var(--steel-300);font-size:.85rem}
+  .stepline b{color:var(--arc-bright)}
+
+  form{background:var(--steel-800);border:1px solid var(--steel-700);border-radius:16px;padding:34px;margin:30px 0 70px}
+  fieldset{border:0;margin-bottom:30px}
+  legend{font-family:'Oswald';text-transform:uppercase;letter-spacing:1px;color:#fff;font-size:1.15rem;padding-bottom:6px;border-bottom:2px solid var(--arc);margin-bottom:20px;width:100%}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .full{grid-column:1/-1}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-weight:600;font-size:.9rem;color:var(--steel-100);margin-bottom:7px}
+  label .req{color:var(--arc-bright)}
+  .hint{font-weight:400;color:var(--steel-300);font-size:.8rem}
+  input,select,textarea{width:100%;background:var(--steel-900);border:1px solid var(--steel-600);border-radius:8px;padding:13px 14px;color:#fff;font-family:inherit;font-size:.97rem;transition:.15s}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--arc);box-shadow:0 0 0 3px var(--arc-glow)}
+  input::placeholder,textarea::placeholder{color:#6b727c}
+  textarea{resize:vertical;min-height:110px}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%23ff8c42' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+  .filebox{border:2px dashed var(--steel-600);border-radius:10px;padding:22px;text-align:center;cursor:pointer;transition:.15s;background:var(--steel-900)}
+  .filebox:hover{border-color:var(--arc);color:var(--arc-bright)}
+  .filebox input{display:none}
+  .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .thumbs img{width:74px;height:74px;object-fit:cover;border-radius:8px;border:1px solid var(--steel-600)}
+  .err-msg{color:var(--err);font-size:.82rem;margin-top:5px;display:none}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--err)}
+  .field.invalid .err-msg{display:block}
+
+  .submit-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
+  .submit-row .note{color:var(--steel-300);font-size:.85rem}
+  #status{font-size:.92rem;margin-top:14px}
+  #status.ok{color:var(--ok)} #status.bad{color:var(--err)}
+
+  .success{display:none;background:var(--steel-800);border:1px solid var(--ok);border-radius:16px;padding:48px 34px;text-align:center;margin:30px 0 70px}
+  .success .ring{width:74px;height:74px;border-radius:50%;background:rgba(70,210,126,.15);display:flex;align-items:center;justify-content:center;font-size:2.2rem;margin:0 auto 18px}
+  .success h2{color:#fff;font-size:1.9rem;margin-bottom:12px}
+  .success p{color:var(--steel-300);max-width:46ch;margin:0 auto 10px}
+  .success ol{text-align:left;max-width:420px;margin:22px auto 0;color:var(--steel-100)}
+  .success ol li{margin-bottom:10px}
+  footer{border-top:1px solid var(--steel-700);padding:26px 0;color:var(--steel-600);font-size:.8rem;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="./index.html" class="logo"><span class="spark"></span>WELD<b>SHIP</b></a>
+    <a href="./index.html" class="back">← Back to home</a>
+  </div>
+</header>
+
+<div class="head wrap">
+  <span class="kick">FREE QUOTE</span>
+  <h1>Tell us about your weld job</h1>
+  <p>The more detail you give, the faster and tighter your quote. It takes about 2 minutes — no payment, no commitment.</p>
+  <div class="stepline"><span><b>1.</b> You describe it</span> · <span><b>2.</b> We quote it + send a label</span> · <span><b>3.</b> You ship it</span> · <span><b>4.</b> It comes back welded</span></div>
+</div>
+
+<div class="wrap">
+  <form id="quoteForm" novalidate>
+
+    <fieldset>
+      <legend>The Job</legend>
+      <div class="grid">
+        <div class="field full">
+          <label>What do you need welded? <span class="req">*</span> <span class="hint">— what's broken, or what you want built</span></label>
+          <textarea name="item_desc" placeholder="e.g. Cracked rear trailer hitch receiver, needs reinforcing and re-welding. Or: build a custom roll-cage mounting bracket from 1/4&quot; plate."></textarea>
+          <div class="err-msg">Please describe the job so we can quote it.</div>
+        </div>
+        <div class="field">
+          <label>Metal type <span class="req">*</span></label>
+          <select name="metal_type">
+            <option value="">Select metal…</option>
+            <option>Mild / Carbon Steel</option>
+            <option>Stainless Steel</option>
+            <option>Aluminum</option>
+            <option>Cast Iron</option>
+            <option>Chromoly (4130)</option>
+            <option>Sheet Metal</option>
+            <option>Not sure — please ID it</option>
+            <option>Other</option>
+          </select>
+          <div class="err-msg">Pick a metal (or "not sure").</div>
+        </div>
+        <div class="field">
+          <label>Weld / process preferred <span class="hint">— optional</span></label>
+          <select name="weld_type">
+            <option value="">No preference / not sure</option>
+            <option>MIG</option><option>TIG</option><option>Stick (Arc)</option><option>Flux-Core</option>
+            <option>Repair / fill cracks</option><option>Fabricate from scratch</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Approx. item weight <span class="req">*</span></label>
+          <input name="item_weight" placeholder="e.g. 15 lbs / 60 lbs / not sure">
+          <div class="err-msg">A rough weight helps us plan shipping.</div>
+        </div>
+        <div class="field">
+          <label>Dimensions <span class="hint">— L × W × H, optional</span></label>
+          <input name="dimensions" placeholder='e.g. 24" × 6" × 4"'>
+        </div>
+        <div class="field">
+          <label>Quantity <span class="hint">— optional</span></label>
+          <input name="quantity" placeholder="e.g. 1 piece / 4 brackets">
+        </div>
+        <div class="field">
+          <label>How soon do you need it? <span class="hint">— optional</span></label>
+          <select name="deadline">
+            <option value="">No rush</option>
+            <option>ASAP / Rush</option>
+            <option>Within a week</option>
+            <option>Within 2–3 weeks</option>
+            <option>Just pricing it out</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Photos of the item <span class="hint">— optional but speeds up your quote a LOT</span></label>
+          <label class="filebox" for="photos" id="fileLabel">
+            📷 Tap to add photos (JPG/PNG, up to 5)
+            <input type="file" id="photos" name="photos" accept="image/*" multiple>
+          </label>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Where to send your quote</legend>
+      <div class="grid">
+        <div class="field">
+          <label>Name <span class="req">*</span></label>
+          <input name="full_name" placeholder="Your name">
+          <div class="err-msg">Please add your name.</div>
+        </div>
+        <div class="field">
+          <label>Email <span class="req">*</span></label>
+          <input name="email" type="email" placeholder="you@email.com">
+          <div class="err-msg">Enter a valid email so we can send your quote + label.</div>
+        </div>
+        <div class="field">
+          <label>Phone <span class="hint">— optional, for faster updates</span></label>
+          <input name="phone" type="tel" placeholder="(555) 555-5555">
+        </div>
+        <div class="field">
+          <label>Rough budget <span class="hint">— optional</span></label>
+          <input name="budget" placeholder="e.g. under $150 / flexible">
+        </div>
+        <div class="field full">
+          <label>How'd you hear about us? <span class="hint">— optional</span></label>
+          <select name="heard_from">
+            <option value="">Select…</option>
+            <option>Facebook Marketplace</option><option>Facebook / Instagram ad</option>
+            <option>Google search</option><option>Friend / referral</option>
+            <option>Forum / club</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="submit-row">
+      <button type="submit" class="btn btn-arc" id="submitBtn">Get My Free Quote →</button>
+      <span class="note">No payment now. We reply within 24 hours with a flat quote + prepaid label.</span>
+    </div>
+    <div id="status"></div>
+  </form>
+
+  <div class="success" id="success">
+    <div class="ring">✅</div>
+    <h2>Got it — your job is in the queue!</h2>
+    <p>Thanks, <span id="okName">there</span>. We've received your weld request and our shop is reviewing it now.</p>
+    <ol>
+      <li><b>Within 24 hours</b> we'll email you a flat quote.</li>
+      <li>Accept it and we send a <b>prepaid shipping label</b>.</li>
+      <li>Box your part, ship it, and we get to work.</li>
+      <li>It comes back <b>welded, ground, and ready to bolt in.</b></li>
+    </ol>
+    <p style="margin-top:24px"><a class="btn btn-arc" href="./index.html">← Back to home</a></p>
+  </div>
+</div>
+
+<footer>© 2026 WeldShip · Weld whatever you need.</footer>
+
+<script type="module">
+  const CFG = {
+    supabaseUrl:  "https://tgzrzsebctavzscqaplv.supabase.co",
+    supabaseAnon: "sb_publishable_A2rPoER-ya0uLvkSTKr3fg_5CgkswdB",
+    bucket:       "welder-uploads"
+  };
+  let sb = null;
+  try {
+    const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+    sb = createClient(CFG.supabaseUrl, CFG.supabaseAnon);
+  } catch(e){ console.warn('Supabase init skipped:', e); }
+
+  const form = document.getElementById('quoteForm');
+  const statusEl = document.getElementById('status');
+  const btn = document.getElementById('submitBtn');
+  const fileInput = document.getElementById('photos');
+  const thumbs = document.getElementById('thumbs');
+  const fileLabel = document.getElementById('fileLabel');
+  let files = [];
+
+  fileInput.addEventListener('change', () => {
+    files = Array.from(fileInput.files).slice(0,5);
+    thumbs.innerHTML = '';
+    files.forEach(f => {
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(f);
+      thumbs.appendChild(img);
+    });
+    if (files.length) fileLabel.firstChild.textContent = `📷 ${files.length} photo(s) added — tap to change`;
+  });
+
+  function setInvalid(field, bad){ field.closest('.field').classList.toggle('invalid', bad); }
+  function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = form;
+    const required = [
+      ['item_desc', v => v.trim().length > 3],
+      ['metal_type', v => !!v],
+      ['item_weight', v => v.trim().length > 0],
+      ['full_name', v => v.trim().length > 1],
+      ['email', validEmail],
+    ];
+    let ok = true;
+    required.forEach(([name, test]) => {
+      const el = f.elements[name];
+      const bad = !test(el.value);
+      setInvalid(el, bad);
+      if (bad && ok){ ok = false; el.focus(); }
+    });
+    if (!ok){ statusEl.textContent=''; return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    statusEl.className=''; statusEl.textContent='';
+
+    // 1) Upload photos (best-effort; never blocks the lead)
+    let photoUrls = [];
+    if (sb && files.length){
+      statusEl.textContent = 'Uploading photos…';
+      for (const file of files){
+        try{
+          const ext = (file.name.split('.').pop()||'jpg').toLowerCase();
+          const path = `${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+          const { error } = await sb.storage.from(CFG.bucket).upload(path, file, {contentType:file.type, upsert:false});
+          if (!error){
+            const { data } = sb.storage.from(CFG.bucket).getPublicUrl(path);
+            if (data?.publicUrl) photoUrls.push(data.publicUrl);
+          }
+        }catch(err){ console.warn('photo upload failed', err); }
+      }
+    }
+
+    // 2) Insert the lead
+    const payload = {
+      full_name: f.full_name.value.trim(),
+      email: f.email.value.trim(),
+      phone: f.phone.value.trim() || null,
+      metal_type: f.metal_type.value,
+      weld_type: f.weld_type.value || null,
+      item_desc: f.item_desc.value.trim(),
+      item_weight: f.item_weight.value.trim(),
+      dimensions: f.dimensions.value.trim() || null,
+      quantity: f.quantity.value.trim() || null,
+      deadline: f.deadline.value || null,
+      budget: f.budget.value.trim() || null,
+      heard_from: f.heard_from.value || null,
+      photo_url: photoUrls.join(', ') || null,
+      source: new URLSearchParams(location.search).get('src') || 'quote_page',
+      user_agent: navigator.userAgent,
+      page_path: location.pathname
+    };
+
+    let saved = false;
+    if (sb){
+      try{
+        const { error } = await sb.from('welder_leads').insert(payload);
+        saved = !error;
+        if (error) console.error('insert error', error);
+      }catch(err){ console.error(err); }
+    }
+
+    if (saved){
+      document.getElementById('okName').textContent = payload.full_name.split(' ')[0] || 'there';
+      form.style.display='none';
+      document.getElementById('success').style.display='block';
+      window.scrollTo({top:0, behavior:'smooth'});
+    } else {
+      btn.disabled=false; btn.textContent='Get My Free Quote →';
+      statusEl.className='bad';
+      statusEl.innerHTML = 'Something went wrong saving your request. Please email us directly at <b>quotes@weldship.app</b> and we’ll jump on it.';
+    }
+  });
+</script>
+</body>
+</html>

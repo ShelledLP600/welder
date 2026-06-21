@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>60-Second Weld Cost Estimator — Free Ballpark Price | WeldShip</title>
+<meta name="description" content="Answer 3 questions and get an instant ballpark price for your welding or frame-repair job. Free, no commitment. Steel, stainless, aluminum.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://weldship.app/lead-magnets/weld-cost-estimator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--steel-900:#15171a;--steel-800:#1d2025;--steel-700:#272b31;--steel-600:#3a3f47;--steel-300:#9aa1ab;--steel-100:#e7e9ec;--arc:#ff6a1a;--arc-bright:#ff8c42;--arc-glow:rgba(255,106,26,.35);--ok:#46d27e;--err:#ff5e5e}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--steel-900);color:var(--steel-100);line-height:1.55;min-height:100vh}
+  h1,h2,h3,.d{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.5px;line-height:1.06}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:720px;margin:0 auto;padding:0 22px}
+  .logo{font-family:'Oswald';font-weight:700;font-size:1.4rem;letter-spacing:1px;color:#fff;display:flex;align-items:center;gap:9px;justify-content:center;padding:26px 0}
+  .logo .spark{width:12px;height:12px;border-radius:50%;background:var(--arc);box-shadow:0 0 14px 3px var(--arc-glow)}
+  .logo b{color:var(--arc-bright)}
+  .card{background:var(--steel-800);border:1px solid var(--steel-700);border-radius:18px;padding:40px 34px;margin:6px 0 60px}
+  .kick{color:var(--arc-bright);font-family:'Oswald';letter-spacing:3px;font-size:.8rem;font-weight:600;text-align:center;display:block}
+  h1{font-size:clamp(1.8rem,5vw,2.7rem);color:#fff;text-align:center;margin:10px 0 8px}
+  .sub{color:var(--steel-300);text-align:center;max-width:46ch;margin:0 auto 30px}
+  .q{margin-bottom:26px}
+  .q label.qlabel{font-family:'Oswald';text-transform:uppercase;letter-spacing:1px;color:#fff;font-size:1.05rem;display:block;margin-bottom:12px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:560px){.opts{grid-template-columns:1fr}}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0}
+  .opt span{display:block;padding:13px 16px;border:1px solid var(--steel-600);border-radius:9px;cursor:pointer;background:var(--steel-900);transition:.15s;font-size:.96rem}
+  .opt span:hover{border-color:var(--arc)}
+  .opt input:checked + span{border-color:var(--arc);background:rgba(255,106,26,.12);color:var(--arc-bright);font-weight:600}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'Oswald';font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:1rem;padding:15px 30px;border-radius:8px;border:0;cursor:pointer;transition:.2s;width:100%;justify-content:center}
+  .btn-arc{background:linear-gradient(180deg,var(--arc-bright),var(--arc));color:#1a0e05;box-shadow:0 6px 22px var(--arc-glow)}
+  .btn-arc:hover{transform:translateY(-2px)} .btn-arc:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .result{display:none;text-align:center}
+  .est{font-family:'Oswald';font-size:3.2rem;color:var(--arc-bright);margin:6px 0}
+  .est small{display:block;font-size:.85rem;color:var(--steel-300);letter-spacing:1px;margin-top:6px}
+  .gate{background:var(--steel-900);border:1px solid var(--steel-700);border-radius:12px;padding:24px;margin-top:24px;text-align:left}
+  .gate h3{color:#fff;font-size:1.15rem;margin-bottom:6px}
+  .gate p{color:var(--steel-300);font-size:.92rem;margin-bottom:16px}
+  input[type=text],input[type=email]{width:100%;background:var(--steel-800);border:1px solid var(--steel-600);border-radius:8px;padding:13px 14px;color:#fff;font-family:inherit;font-size:.97rem;margin-bottom:12px}
+  input:focus{outline:0;border-color:var(--arc);box-shadow:0 0 0 3px var(--arc-glow)}
+  .err{color:var(--err);font-size:.85rem;display:none;margin-bottom:10px}
+  #done{display:none;text-align:center}
+  #done .ring{width:70px;height:70px;border-radius:50%;background:rgba(70,210,126,.15);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 16px}
+  #done h2{color:#fff;font-size:1.7rem;margin-bottom:10px}
+  #done p{color:var(--steel-300);max-width:42ch;margin:0 auto}
+  .trust{color:var(--steel-300);font-size:.82rem;text-align:center;margin-top:14px}
+  .disc{color:var(--steel-600);font-size:.78rem;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+  <a href="../index.html" class="logo"><span class="spark"></span>WELD<b>SHIP</b></a>
+  <div class="wrap">
+    <div class="card">
+      <!-- STEP 1: estimator -->
+      <div id="quiz">
+        <span class="kick">FREE · 60 SECONDS</span>
+        <h1>What'll my weld job cost?</h1>
+        <p class="sub">Answer 3 quick questions for an instant ballpark. No payment, no commitment — just a number to plan around.</p>
+
+        <div class="q">
+          <label class="qlabel">1. What kind of job is it?</label>
+          <div class="opts" data-group="job">
+            <label class="opt"><input type="radio" name="job" value="40"><span>Small repair / tack</span></label>
+            <label class="opt"><input type="radio" name="job" value="90"><span>Crack / break repair</span></label>
+            <label class="opt"><input type="radio" name="job" value="120"><span>Custom bracket / part</span></label>
+            <label class="opt"><input type="radio" name="job" value="220"><span>Frame / structural repair</span></label>
+          </div>
+        </div>
+
+        <div class="q">
+          <label class="qlabel">2. What's the metal?</label>
+          <div class="opts" data-group="metal">
+            <label class="opt"><input type="radio" name="metal" value="1.0"><span>Steel</span></label>
+            <label class="opt"><input type="radio" name="metal" value="1.35"><span>Stainless</span></label>
+            <label class="opt"><input type="radio" name="metal" value="1.45"><span>Aluminum</span></label>
+            <label class="opt"><input type="radio" name="metal" value="1.25"><span>Not sure</span></label>
+          </div>
+        </div>
+
+        <div class="q">
+          <label class="qlabel">3. How big is it?</label>
+          <div class="opts" data-group="size">
+            <label class="opt"><input type="radio" name="size" value="0.8"><span>Handheld (under 10 lbs)</span></label>
+            <label class="opt"><input type="radio" name="size" value="1.0"><span>Two-hands (10–50 lbs)</span></label>
+            <label class="opt"><input type="radio" name="size" value="1.4"><span>Big (50–150 lbs)</span></label>
+            <label class="opt"><input type="radio" name="size" value="1.9"><span>Heavy (150 lbs+)</span></label>
+          </div>
+        </div>
+
+        <div class="err" id="quizErr">Pick one option in each question to see your estimate.</div>
+        <button class="btn btn-arc" id="calcBtn">Show My Ballpark →</button>
+      </div>
+
+      <!-- STEP 2: result + email gate -->
+      <div class="result" id="result">
+        <span class="kick">YOUR BALLPARK ESTIMATE</span>
+        <div class="est" id="estRange">$—</div>
+        <small style="color:var(--steel-300)">Rough range based on typical jobs. Your exact, flat quote is free.</small>
+        <div class="gate">
+          <h3>Want your exact price?</h3>
+          <p>Drop your email and we'll send a firm, flat quote for your specific job — plus a prepaid shipping label if you want to move forward.</p>
+          <input type="text" id="name" placeholder="Your name">
+          <input type="email" id="email" placeholder="you@email.com">
+          <div class="err" id="gateErr">Enter your name and a valid email.</div>
+          <button class="btn btn-arc" id="sendBtn">Send My Exact Quote →</button>
+          <div class="trust">🔒 No spam. One quote, that's it. Reply within 24 hrs.</div>
+        </div>
+        <div class="disc">Estimator gives a general range only and is not a binding quote.</div>
+      </div>
+
+      <!-- STEP 3: done -->
+      <div id="done">
+        <div class="ring">✅</div>
+        <h2>On its way!</h2>
+        <p>Thanks <span id="okName">there</span> — we've logged your estimate and our shop will email your exact flat quote within 24 hours.</p>
+        <p style="margin-top:20px"><a class="btn btn-arc" style="display:inline-flex;width:auto" href="../quote.html">Add full job details →</a></p>
+      </div>
+    </div>
+  </div>
+
+<script type="module">
+  const CFG={supabaseUrl:"https://tgzrzsebctavzscqaplv.supabase.co",supabaseAnon:"sb_publishable_A2rPoER-ya0uLvkSTKr3fg_5CgkswdB"};
+  let sb=null;
+  try{const{createClient}=await import('https://esm.sh/@supabase/supabase-js@2');sb=createClient(CFG.supabaseUrl,CFG.supabaseAnon);}catch(e){console.warn(e);}
+
+  const $=id=>document.getElementById(id);
+  let estimate='';
+  $('calcBtn').addEventListener('click',()=>{
+    const job=document.querySelector('[name=job]:checked');
+    const metal=document.querySelector('[name=metal]:checked');
+    const size=document.querySelector('[name=size]:checked');
+    if(!job||!metal||!size){$('quizErr').style.display='block';return;}
+    $('quizErr').style.display='none';
+    const base=+job.value * +metal.value * +size.value;
+    const low=Math.round(base*0.8/5)*5, high=Math.round(base*1.35/5)*5;
+    estimate=`$${low}–$${high}`;
+    $('estRange').textContent=estimate;
+    $('quiz').style.display='none';
+    $('result').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  $('sendBtn').addEventListener('click',async()=>{
+    const name=$('name').value.trim(), email=$('email').value.trim();
+    if(name.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('gateErr').style.display='block';return;}
+    $('gateErr').style.display='none';
+    const btn=$('sendBtn'); btn.disabled=true; btn.textContent='Sending…';
+    const jobTxt=document.querySelector('[name=job]:checked')?.nextElementSibling.textContent;
+    const metalTxt=document.querySelector('[name=metal]:checked')?.nextElementSibling.textContent;
+    const sizeTxt=document.querySelector('[name=size]:checked')?.nextElementSibling.textContent;
+    const payload={
+      full_name:name, email:email,
+      metal_type:metalTxt,
+      item_desc:`[Estimator lead] Job: ${jobTxt}; Size: ${sizeTxt}; Ballpark shown: ${estimate}`,
+      item_weight:sizeTxt, budget:estimate,
+      source:'lm_estimator', user_agent:navigator.userAgent, page_path:location.pathname
+    };
+    let ok=false;
+    if(sb){try{const{error}=await sb.from('welder_leads').insert(payload);ok=!error;if(error)console.error(error);}catch(e){console.error(e);}}
+    if(ok){$('okName').textContent=name.split(' ')[0]||'there';$('result').style.display='none';$('done').style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+    else{btn.disabled=false;btn.textContent='Send My Exact Quote →';$('gateErr').textContent='Something went wrong — email quotes@weldship.app and we’ll help.';$('gateErr').style.display='block';}
+  });
+</script>
+</body>
+</html>
